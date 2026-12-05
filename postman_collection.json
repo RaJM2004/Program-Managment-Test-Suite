@@ -1,0 +1,158 @@
+{
+  "info": {
+    "_postman_id": "genquantaa-test-suite-postman-v1",
+    "name": "GenQuantaa Program Management & Test Evidence Suite API",
+    "description": "Postman Collection for GenQuantaa Backend Endpoints & Workflows",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Organization Registration",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Content-Type", "value": "application/json"}
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"BioPharma Global Ltd\",\n  \"slug\": \"biopharma-global\",\n  \"description\": \"Global Biopharma Production\",\n  \"admin_email\": \"admin@biopharma.com\",\n  \"admin_password\": \"SecureAdminPass123!\",\n  \"admin_name\": \"Dr. Jane Doe\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/auth/register-organization",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "auth", "register-organization"]
+        }
+      }
+    },
+    {
+      "name": "2. User Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Content-Type", "value": "application/json"}
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@biopharma.com\",\n  \"password\": \"SecureAdminPass123!\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/auth/login",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "auth", "login"]
+        }
+      }
+    },
+    {
+      "name": "3. Create Program",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Content-Type", "value": "application/json"},
+          {"key": "Authorization", "value": "Bearer {{access_token}}"}
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"code\": \"PROG-VAL-2026\",\n  \"name\": \"Commercial Bioreactor Validation 2026\",\n  \"description\": \"Comprehensive cleaning and installation validation\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/programs",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "programs"]
+        }
+      }
+    },
+    {
+      "name": "4. Create Project",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Content-Type", "value": "application/json"},
+          {"key": "Authorization", "value": "Bearer {{access_token}}"}
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"program_id\": \"{{program_id}}\",\n  \"code\": \"PRJ-BIO-IQ-01\",\n  \"name\": \"Bioreactor Train A IQ Qualification\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/projects",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "projects"]
+        }
+      }
+    },
+    {
+      "name": "5. Clone Golden Package",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Content-Type", "value": "application/json"},
+          {"key": "Authorization", "value": "Bearer {{access_token}}"}
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"target_program_id\": \"{{program_id}}\",\n  \"new_project_code\": \"PRJ-BIO-IQ-SITE2\",\n  \"new_project_name\": \"Site 2 Cloned Qualification\",\n  \"clone_type\": \"STANDARD\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/packages/{{package_id}}/clone",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "packages", "{{package_id}}", "clone"]
+        }
+      }
+    },
+    {
+      "name": "6. Start Execution Run",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Authorization", "value": "Bearer {{access_token}}"}
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/executions/{{execution_id}}/start",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "executions", "{{execution_id}}", "start"]
+        }
+      }
+    },
+    {
+      "name": "7. Generate PDF Report",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Content-Type", "value": "application/json"},
+          {"key": "Authorization", "value": "Bearer {{access_token}}"}
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"project_id\": \"{{project_id}}\",\n  \"export_type\": \"PDF\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/exports",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "exports"]
+        }
+      }
+    },
+    {
+      "name": "8. Generate Evidence ZIP",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Content-Type", "value": "application/json"},
+          {"key": "Authorization", "value": "Bearer {{access_token}}"}
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"project_id\": \"{{project_id}}\",\n  \"export_type\": \"ZIP\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/exports",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "exports"]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {"key": "base_url", "value": "http://127.0.0.1:8000"}
+  ]
+}
